@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Private Recovery Journal | HopeRecovery</title>
-    <meta name="description" content="A secure, private local-storage daily reflection journal to record mood, triggers, replacement activities, and personal victories.">
+    <title>Recovery Journal | HopeRecovery</title>
+    <meta name="description" content="A browser-based daily reflection journal to record mood, triggers, replacement activities, and personal victories.">
     <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
                 <span class="brand-icon">🌱</span>
                 <span>HopeRecovery</span>
             </a>
-            <button class="mobile-nav-toggle" id="mobileNavToggle">☰</button>
+            <button aria-label="Toggle navigation" class="mobile-nav-toggle" id="mobileNavToggle">☰</button>
             <ul class="nav-links" id="navLinks">
                 <li><a class="nav-link" href="../index.html">Home</a></li>
                 <li class="nav-item-dropdown">
@@ -43,7 +43,7 @@
             </ul>
             <div class="nav-controls">
                 <button class="search-trigger-btn" id="globalSearchTrigger">🔍 <span>Search...</span></button>
-                <button class="theme-toggle-btn" id="themeToggleBtn">☀️</button>
+                <button aria-label="Change color theme" class="theme-toggle-btn" id="themeToggleBtn">☀️</button>
             </div>
         </div>
     </nav>
@@ -51,8 +51,8 @@
     <section class="section-padding" style="background: radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.15), transparent 70%);">
         <div class="container">
             <div style="max-width: 800px; margin: 0 auto; text-align: center;">
-                <span class="card-badge" style="position:static; display:inline-block; margin-bottom:1rem;">Private Journal</span>
-                <h1>📖 Private Recovery Journal</h1>
+                <span class="card-badge" style="position:static; display:inline-block; margin-bottom:1rem;">Local journal</span>
+                <h1>📖 Recovery Journal</h1>
                 <p style="font-size:1.15rem; color:var(--text-secondary); margin-top:0.75rem;">Log your daily mood, trigger reflections, replacement actions, and victories. All entries are stored locally on your browser.</p>
             </div>
         </div>
@@ -61,7 +61,16 @@
     <section class="section-padding">
         <div class="container" style="max-width: 850px;">
             
-            <form id="recoveryJournalForm" class="custom-form" style="margin-bottom: 3rem;">
+            <aside id="entry-tools" data-key="user_journal_entries" class="custom-form" style="margin-bottom:1.25rem">
+  <strong>Saved in this browser</strong>
+  <p style="margin:0.6rem 0 1rem">Entries are not encrypted or synced. Anyone using this browser profile may be able to read them. Avoid shared devices.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <button id="export-entries" type="button" class="btn btn-primary">Export entries</button>
+    <button id="clear-entries" type="button" class="btn" style="color:inherit;background:transparent;border:1px solid currentColor">Clear saved entries</button>
+  </div>
+  <p role="status" id="storage-note"></p>
+</aside>
+<form id="recoveryJournalForm" class="custom-form" style="margin-bottom: 3rem;">
                 <h3 style="margin-bottom: 1.5rem; text-align:center;">Today's Reflection Entry</h3>
 
                 <div class="form-group">

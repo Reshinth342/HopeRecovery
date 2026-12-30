@@ -19,7 +19,7 @@
                 <span class="brand-icon">🌱</span>
                 <span>HopeRecovery</span>
             </a>
-            <button class="mobile-nav-toggle" id="mobileNavToggle">☰</button>
+            <button aria-label="Toggle navigation" class="mobile-nav-toggle" id="mobileNavToggle">☰</button>
             <ul class="nav-links" id="navLinks">
                 <li><a class="nav-link" href="../index.html">Home</a></li>
                 <li class="nav-item-dropdown">
@@ -43,7 +43,7 @@
             </ul>
             <div class="nav-controls">
                 <button class="search-trigger-btn" id="globalSearchTrigger">🔍 <span>Search...</span></button>
-                <button class="theme-toggle-btn" id="themeToggleBtn">☀️</button>
+                <button aria-label="Change color theme" class="theme-toggle-btn" id="themeToggleBtn">☀️</button>
             </div>
         </div>
     </nav>
@@ -62,7 +62,16 @@
         <div class="container" style="max-width: 900px;">
             
             <!-- Form to log a craving -->
-            <form id="cravingTrackerForm" class="custom-form" style="margin-bottom: 3rem;">
+            <aside id="entry-tools" data-key="user_cravings" class="custom-form" style="margin-bottom:1.25rem">
+  <strong>Saved in this browser</strong>
+  <p style="margin:0.6rem 0 1rem">Entries are not encrypted or synced. Anyone using this browser profile may be able to read them. Avoid shared devices.</p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <button id="export-entries" type="button" class="btn btn-primary">Export entries</button>
+    <button id="clear-entries" type="button" class="btn" style="color:inherit;background:transparent;border:1px solid currentColor">Clear saved entries</button>
+  </div>
+  <p role="status" id="storage-note"></p>
+</aside>
+<form id="cravingTrackerForm" class="custom-form" style="margin-bottom: 3rem;">
                 <h3 style="margin-bottom: 1.5rem; text-align:center;">Log a Craving Incident</h3>
 
                 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1.25rem;">

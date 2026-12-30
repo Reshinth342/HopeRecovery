@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAccordions();
   initCycleVisualizer();
   initTriggerLibrary();
+  initEntryTools();
   initCravingTracker();
   initRecoveryJournal();
   initSelfReflection();
@@ -27,14 +28,15 @@ function initThemeToggle() {
   const toggleBtn = document.getElementById('themeToggleBtn');
   if (!toggleBtn) return;
 
-  const currentTheme = localStorage.getItem('theme') || 'dark';
+  let currentTheme = 'dark';
+  try { currentTheme = localStorage.getItem('theme') || 'dark'; } catch {}
   document.documentElement.setAttribute('data-theme', currentTheme);
   updateThemeIcon(toggleBtn, currentTheme);
 
   toggleBtn.addEventListener('click', () => {
     const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem('theme', theme);
+    try { localStorage.setItem('theme', theme); } catch {}
     updateThemeIcon(toggleBtn, theme);
     showToast(`Switched to ${theme === 'dark' ? 'Dark' : 'Light'} Mode`);
   });
@@ -198,7 +200,7 @@ function initGlobalSearch() {
     }
 
     if (!html) {
-      html = `<p style="color:var(--text-muted); text-align:center; padding:1.5rem;">No matching articles or resources found for "${query}". Try searching 'alcohol', 'cravings', 'triggers', or 'recovery'.</p>`;
+      html = `<p style="color:var(--text-muted); text-align:center; padding:1.5rem;">No matching articles or resources found for "${plain(query)}". Try searching 'alcohol', 'cravings', 'triggers', or 'recovery'.</p>`;
     }
 
     resultsContainer.innerHTML = html;
@@ -357,7 +359,8 @@ function initCravingTracker() {
   });
 
   function loadCravings() {
-    const cravings = JSON.parse(localStorage.getItem('user_cravings') || '[]');
+    const cravings = loadEntries('user_cravings');
+    if (!cravings) return;
 
     if (historyList) {
       if (cravings.length === 0) {
@@ -366,11 +369,11 @@ function initCravingTracker() {
         historyList.innerHTML = cravings.slice(-5).reverse().map(c => `
           <div class="journal-entry-card">
             <div style="display:flex; justify-content:space-between; margin-bottom:0.4rem;">
-              <strong>${c.category} (Intensity: ${c.intensity}/10)</strong>
-              <span style="font-size:0.8rem; color:var(--text-muted);">${c.date}</span>
+              <strong>${plain(c.category)} (Intensity: ${plain(c.intensity)}/10)</strong>
+              <span style="font-size:0.8rem; color:var(--text-muted);">${plain(c.date)}</span>
             </div>
-            <p style="font-size:0.9rem; color:var(--text-secondary);"><strong>Trigger:</strong> ${c.trigger} | <strong>Feeling:</strong> ${c.feeling}</p>
-            <p style="font-size:0.85rem; color:var(--teal); margin-top:0.25rem;"><strong>Action Taken:</strong> ${c.action} (${c.passed ? '✓ Urge Passed' : '⚠️ Challenging'})</p>
+            <p style="font-size:0.9rem; color:var(--text-secondary);"><strong>Trigger:</strong> ${plain(c.trigger)} | <strong>Feeling:</strong> ${plain(c.feeling)}</p>
+            <p style="font-size:0.85rem; color:var(--teal); margin-top:0.25rem;"><strong>Action Taken:</strong> ${plain(c.action)} (${c.passed ? '✓ Urge Passed' : '⚠️ Challenging'})</p>
           </div>
         `).join('');
       }
@@ -383,7 +386,7 @@ function initCravingTracker() {
         const last7 = cravings.slice(-7);
         chartContainer.innerHTML = last7.map(c => `
           <div class="craving-bar-col" style="height:${c.intensity * 10}%;">
-            <span>${c.intensity}</span>
+            <span>${plain(c.intensity)}</span>
           </div>
         `).join('');
       }
@@ -403,9 +406,10 @@ function initCravingTracker() {
       passed: document.getElementById('cravingPassedCheck').checked
     };
 
-    const cravings = JSON.parse(localStorage.getItem('user_cravings') || '[]');
+    const cravings = loadEntries('user_cravings');
+    if (!cravings) return;
     cravings.push(newCraving);
-    localStorage.setItem('user_cravings', JSON.stringify(cravings));
+    if (!saveEntries('user_cravings', cravings)) return;
 
     showToast('Craving log recorded safely!', 'success');
     form.reset();
@@ -426,22 +430,23 @@ function initRecoveryJournal() {
 
   function loadJournalEntries() {
     if (!journalHistory) return;
-    const entries = JSON.parse(localStorage.getItem('user_journal_entries') || '[]');
+    const entries = loadEntries('user_journal_entries');
+    if (!entries) return;
 
     if (entries.length === 0) {
-      journalHistory.innerHTML = `<p style="color:var(--text-muted); text-align:center;">Your private journal is empty. Write your first reflection above.</p>`;
+      journalHistory.innerHTML = `<p style="color:var(--text-muted); text-align:center;">Your journal is empty. Write your first reflection above.</p>`;
       return;
     }
 
     journalHistory.innerHTML = entries.slice().reverse().map(e => `
       <div class="journal-entry-card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-          <h4 style="font-size:1.1rem;">Mood Today: ${e.mood}</h4>
-          <span style="font-size:0.8rem; color:var(--text-muted);">${e.date}</span>
+          <h4 style="font-size:1.1rem;">Mood Today: ${plain(e.mood)}</h4>
+          <span style="font-size:0.8rem; color:var(--text-muted);">${plain(e.date)}</span>
         </div>
-        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.5rem;"><strong>Trigger Encountered:</strong> ${e.trigger || 'None'}</p>
-        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.5rem;"><strong>What I did instead:</strong> ${e.coping}</p>
-        <p style="font-size:0.9rem; color:var(--emerald); font-weight:600;">🌟 Proud Moment: ${e.proud}</p>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.5rem;"><strong>Trigger Encountered:</strong> ${plain(e.trigger || 'None')}</p>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:0.5rem;"><strong>What I did instead:</strong> ${plain(e.coping)}</p>
+        <p style="font-size:0.9rem; color:var(--emerald); font-weight:600;">🌟 Proud Moment: ${plain(e.proud)}</p>
       </div>
     `).join('');
   }
@@ -457,11 +462,12 @@ function initRecoveryJournal() {
       proud: document.getElementById('journalProud').value
     };
 
-    const entries = JSON.parse(localStorage.getItem('user_journal_entries') || '[]');
+    const entries = loadEntries('user_journal_entries');
+    if (!entries) return;
     entries.push(entry);
-    localStorage.setItem('user_journal_entries', JSON.stringify(entries));
+    if (!saveEntries('user_journal_entries', entries)) return;
 
-    showToast('Journal reflection saved to private local storage!', 'success');
+    showToast('Reflection saved in this browser.', 'success');
     form.reset();
     loadJournalEntries();
   });
@@ -594,7 +600,8 @@ function initSobrietyCounter() {
   const milestonesContainer = document.getElementById('sobrietyMilestones');
   if (!quitDateInput || !countDisplay) return;
 
-  const savedDate = localStorage.getItem('sobrietyQuitDate');
+  let savedDate;
+  try { savedDate = localStorage.getItem('sobrietyQuitDate'); } catch {}
   if (savedDate) quitDateInput.value = savedDate;
   else {
     const defaultDate = new Date();
@@ -657,29 +664,75 @@ function initAccordions() {
   });
 }
 
+function saveText(filename, content, mime) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(new Blob([content], {type: mime}));
+  link.download = filename;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+}
+
 function initFormSubmissions() {
-  const contactForms = document.querySelectorAll('.contact-story-form');
-  contactForms.forEach(form => {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const submitBtn = form.querySelector('button[type="submit"]');
-      const originalText = submitBtn ? submitBtn.innerHTML : 'Submit';
+  const button = document.getElementById('download-story');
+  if (!button) return;
+  button.onclick = () => {
+    const draft = document.getElementById('contactMessage').value;
+    const status = document.getElementById('story-status');
+    if (!draft.trim()) {
+      status.textContent = 'Write something before downloading.';
+      return;
+    }
+    saveText('reflection.txt', draft, 'text/plain;charset=utf-8');
+    status.textContent = 'Download requested. Your draft has not been sent anywhere.';
+  };
+}
 
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '⏳ Processing...';
-      }
+function plain(value) {
+  const node = document.createElement('span');
+  node.textContent = String(value ?? '');
+  return node.innerHTML;
+}
 
-      setTimeout(() => {
-        showToast('Submission received safely!', 'success');
-        form.reset();
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = originalText;
-        }
-      }, 700);
-    });
-  });
+function loadEntries(key) {
+  try {
+    const items = JSON.parse(localStorage.getItem(key) || '[]');
+    if (Array.isArray(items) && items.every(item => item && typeof item === 'object')) return items;
+  } catch {}
+  const notice = document.getElementById('storage-note');
+  if (notice) notice.textContent = 'Cannot read saved entries. No changes made. Check browser storage permissions or export an existing backup.';
+  return null;
+}
+
+function saveEntries(key, items) {
+  try {
+    localStorage.setItem(key, JSON.stringify(items));
+    return true;
+  } catch {
+    document.getElementById('storage-note').textContent = 'Unable to save. Check available browser storage. Your draft is still here.';
+    return false;
+  }
+}
+
+function initEntryTools() {
+  const box = document.getElementById('entry-tools');
+  if (!box) return;
+  const key = box.dataset.key;
+  const note = document.getElementById('storage-note');
+  document.getElementById('export-entries').onclick = () => {
+    const items = loadEntries(key);
+    if (!items) return;
+    if (!items.length) { note.textContent = 'There are no saved entries to export.'; return; }
+    saveText(key+'.json', JSON.stringify(items, null, 2), 'application/json');
+    note.textContent = 'Download requested. Keep the unencrypted file somewhere private.';
+  };
+  document.getElementById('clear-entries').onclick = () => {
+    if (!confirm('Remove all entries for this tool in this browser? This cannot be undone. Export a copy first if needed.')) return;
+    try {
+      localStorage.removeItem(key);
+      document.querySelectorAll('#journalHistoryContainer,#cravingHistoryList,#cravingChartContainer').forEach(el => el.replaceChildren());
+      note.textContent = 'Saved entries removed. Other tools and the current draft are unchanged.';
+    } catch { note.textContent = 'Unable to clear entries. Check browser storage permissions.'; }
+  };
 }
 
 function showToast(message, type = 'info') {
