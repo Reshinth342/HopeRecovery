@@ -1252,3 +1252,28 @@ footer {
     display: none;
   }
 }
+
+/* A quiet reading palette, with a separate high-contrast night theme. */
+:root{--bg-main:#102d28;--bg-surface:#193c35;--bg-surface-elevated:#25483f;--card-bg:#193c35;--nav-bg:#102d28;--primary:#91e3c4;--teal:#90dece;--emerald:#91e3c4;--text-muted:#bbd3ca;--primary-light:#285148}
+:root[data-theme=light]{--bg-main:#f7f7ee;--bg-surface:#eaf1e7;--bg-surface-elevated:#fffef9;--primary:#165d4c;--primary-hover:#134a3f;--text-main:#153f36;--text-secondary:#365b52;--text-muted:#4c6960;--card-bg:#fffef9;--card-border:#c8d9cd;--nav-bg:#f7f7ee;--teal:#18685b;--primary-light:#dfeee1;--emerald:#206042}
+body{font:16px/1.72 "Inter",system-ui,sans-serif;background:var(--bg-main);color:var(--text-main)}
+h1,h2,h3,.navbar-brand{font-family:Georgia,serif;color:var(--text-main);letter-spacing:-.025em}
+.navbar-custom{background:var(--nav-bg);box-shadow:none;border-bottom:1px solid var(--card-border)}
+.navbar-brand,.text-gradient{background:none;color:var(--primary);-webkit-text-fill-color:currentColor}
+.brand-icon{font-size:19px}.nav-links{gap:clamp(8px,1.2vw,20px)}.navbar-custom .nav-link{font-size:14px;color:var(--text-main)}
+.hero-section{padding:clamp(40px,6vw,84px) 0 36px;min-height:0;background:var(--bg-main)}
+.hero-section .hero-grid{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:4vw}
+.hero-content h1{font:normal clamp(42px,4.8vw,74px)/1.05 Georgia;letter-spacing:-.054em;text-transform:none;margin:22px 0}
+.hero-content h1 em{color:var(--primary)}.hero-content p{font-size:18px;max-width:47ch;line-height:1.65}
+.sunrise svg{display:block;width:100%;border-radius:48% 48% 22px 22px}
+.hope-kicker,.hope-quick span{font:600 12px system-ui;text-transform:uppercase;letter-spacing:.14em;color:var(--primary)}
+.hero-actions{gap:12px;flex-wrap:wrap}.btn{border-radius:40px;padding:13px 22px;font:600 15px system-ui;box-shadow:none}
+.btn.btn-primary,.btn.btn-primary:hover{background:#165c4c;color:white;border:1px solid #438c74}.btn.btn-outline{color:var(--primary);border:1px solid var(--primary);background:transparent}
+.hope-quick{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border-block:1px solid var(--card-border)}
+.hope-quick a{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 18px;padding:22px;text-decoration:none;color:var(--text-main)}
+.hope-quick a:hover{background:var(--bg-surface)}.hope-quick strong{font:24px Georgia}.hope-quick span{grid-row:span 2}.hope-quick small{font-size:14px;color:var(--text-muted)}
+.custom-form,.journal-entry-card,.category-card,.tool-card{border-radius:20px;border:1px solid var(--card-border);background:var(--card-bg);box-shadow:none}
+.form-control-custom{color:var(--text-main);background:var(--bg-main);font-size:16px}.journal-entry-card{overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
+@media(max-width:850px){.hero-section .hero-grid,.hope-quick{grid-template-columns:1fr}.sunrise{max-width:420px;margin:auto}.hope-quick a{padding:16px}.hero-actions{justify-content:center}.hero-content{text-align:center}.hero-content p{margin-inline:auto}.nav-container{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important;scroll-behavior:auto!important}}

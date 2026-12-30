@@ -28,8 +28,8 @@ function initThemeToggle() {
   const toggleBtn = document.getElementById('themeToggleBtn');
   if (!toggleBtn) return;
 
-  let currentTheme = 'dark';
-  try { currentTheme = localStorage.getItem('theme') || 'dark'; } catch {}
+  let currentTheme = 'light';
+  try { currentTheme = localStorage.getItem('theme') || 'light'; } catch {}
   document.documentElement.setAttribute('data-theme', currentTheme);
   updateThemeIcon(toggleBtn, currentTheme);
 

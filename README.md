@@ -1,8 +1,36 @@
+![ HopeRecovery ](docs/banner.svg)
+
+![HTML static](https://img.shields.io/badge/HTML-static-0b493f?style=flat-square) ![JavaScript vanilla](https://img.shields.io/badge/JavaScript-vanilla-0b493f?style=flat-square) ![Storage local](https://img.shields.io/badge/Storage-local-0b493f?style=flat-square)
+
 # HopeRecovery
 
 A static educational site with articles, a recovery journal and tools for noticing patterns in daily routines.
 
 **[Explore HopeRecovery](https://reshinth342.github.io/HopeRecovery/)** · [Journal](https://reshinth342.github.io/HopeRecovery/tools/recovery-journal.html) · [Support directory](https://reshinth342.github.io/HopeRecovery/contact.html)
+
+**[Watch the walkthrough](docs/demo.gif) · [Open site](https://reshinth342.github.io/HopeRecovery/) · [Full screenshot](docs/preview.jpg)**
+
+## Walkthrough
+
+Switch between light and dark themes, then open the journal to record a reflection. The example uses fictional entries. Export a copy before clearing browser data.
+
+![Animated walkthrough of HopeRecovery](docs/demo.gif)
+
+<details>
+<summary>Desktop screenshot</summary>
+
+![Desktop view of HopeRecovery](docs/preview.jpg)
+
+</details>
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  A[Home] --> B[Topic guides]
+  A --> C[Journal and tracker] --> D[(Browser storage)]
+  D --> E[JSON download]
+```
 
 ## What you can do
 
